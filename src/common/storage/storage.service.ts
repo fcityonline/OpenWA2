@@ -2,7 +2,6 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import * as fs from 'fs';
 import * as path from 'path';
-import * as archiver from 'archiver';
 import * as tar from 'tar-stream';
 import { createGunzip } from 'zlib';
 import { Readable, PassThrough } from 'stream';
@@ -152,8 +151,9 @@ export class StorageService {
   async createExportStream(): Promise<PassThrough> {
     const files = await this.listFiles();
     const output = new PassThrough();
+    const { default: archiver } = await import('archiver');
 
-    const archive = archiver.default('tar', {
+    const archive = archiver('tar', {
       gzip: true,
       gzipOptions: { level: 6 },
     });

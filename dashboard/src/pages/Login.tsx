@@ -10,7 +10,7 @@ interface LoginProps {
 
 export function Login({ onLogin }: LoginProps) {
   const { t } = useTranslation();
-  const [apiKey, setApiKey] = useState('');
+  const [apiKey, setApiKey] = useState(import.meta.env.DEV ? 'dev-admin-key' : '');
   const [showKey, setShowKey] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
@@ -69,6 +69,7 @@ export function Login({ onLogin }: LoginProps) {
                 onChange={e => setApiKey(e.target.value)}
                 placeholder={t('login.apiKeyPlaceholder')}
                 className={error ? 'error' : ''}
+                autoComplete="new-password"
               />
               <button type="button" className="toggle-visibility" onClick={() => setShowKey(!showKey)}>
                 {showKey ? <EyeOff size={20} /> : <Eye size={20} />}
